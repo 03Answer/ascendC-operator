@@ -1,0 +1,39 @@
+{
+  "SwishCustom": {
+    "dynamicRankSupport": true,
+    "simplifiedKeyMode": 0,
+    "optionalInputMode": "gen_placeholder",
+    "optionalOutputMode": "gen_placeholder",
+    "params": {
+      "inputs": [
+        {
+          "name": "x",
+          "index": 0,
+          "paramType": "required",
+          "formatMode": "static_nd_agnostic"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "z",
+          "index": 0,
+          "paramType": "required",
+          "formatMode": "static_nd_agnostic"
+        }
+      ]
+    },
+    "binaryList": [
+      {
+        "coreType": 2,
+        "simplifiedKey": [
+          "SwishCustom/d=0,p=1/0,2/0,2",
+          "SwishCustom/d=0,p=0/0,2/0,2",
+          "SwishCustom/d=1,p=1/0,2/0,2",
+          "SwishCustom/d=1,p=0/0,2/0,2"
+        ],
+        "binPath": "ascend910b/swish_custom/SwishCustom_12efd4507a438c38c68988577ce6e038.o",
+        "jsonPath": "ascend910b/swish_custom/SwishCustom_12efd4507a438c38c68988577ce6e038.json"
+      }
+    ]
+  }
+}

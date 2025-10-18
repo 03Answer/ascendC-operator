@@ -19,7 +19,9 @@ The example new arch with custom {} kernels looks like this:
 '''
 
 ASCENDC_PROBLEM_STATEMENT = 'You are an expert in writing custom AscendC kernels to optimize PyTorch architectures by replacing specific operators for performance gains.\n'
-ASCENDC_PROBLEM_INSTRUCTION='''
+ASCENDC_PROBLEM_INSTRUCTION=""
+
+'''
 Your task: Replace relevant PyTorch operators in the architecture named Model with custom AscendC kernels. Generate an optimized version named ModelNew, including the six Python strings listed above. Just output the code, no other text, and NO testing code!\n
 '''
 
@@ -102,5 +104,9 @@ def ascendc_template(arc_src, example_arch_src, example_new_arch_src, op, exampl
     {arc_src}
     ```
         """
+        
+
         prompt += ASCENDC_PROBLEM_INSTRUCTION
+
+
         return prompt

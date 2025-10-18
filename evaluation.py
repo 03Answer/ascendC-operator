@@ -80,7 +80,8 @@ if __name__ == '__main__':
     parser.add_argument('--language', type=str, default='cuda', help='Programming language')
     parser.add_argument('--strategy', type=str, default='add_shot', help='Strategy type.')
     parser.add_argument('--categories', nargs='+', default=['activation'], help='List of categories.')
-
+    parser.add_argument('--output', type=str, default=None, help='Custom input directory name (e.g., r0). If provided, overrides the run numbering and runs only once.')
+    
     args = parser.parse_args()
 
     runs = args.runs
@@ -106,5 +107,10 @@ if __name__ == '__main__':
         model_name = model
 
     for run in range(runs):
-        out_dir = f'output/{language}/{strategy}/{temperature}-{top_p}/{model_name}/run{run}'
+        if args.output:
+            out_dir = f'output/{language}/{strategy}/{temperature}-{top_p}/{model_name}/{args.output}'
+            runs = 1  # Only run once if output is specified
+        else:
+            out_dir = f'output/{language}/{strategy}/{temperature}-{top_p}/{model_name}/run{run}'
+        os.makedirs(out_dir, exist_ok=True)
         eval_all(out_dir, language, categories, op_tested)  
